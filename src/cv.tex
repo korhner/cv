@@ -1,0 +1,161 @@
+\documentclass[10pt,A4]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xifthen}
+\usepackage[default]{raleway}
+\renewcommand*\familydefault{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{moresize}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+\usepackage[a4paper]{geometry}
+\geometry{top=1.25cm, bottom=-.6cm, left=1.5cm, right=1.5cm}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\setlength{\headheight}{-5pt}
+\setlength{\parindent}{0mm}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{array}
+\newcolumntype{x}[1]{%
+        >{\raggedleft\hspace{0pt}}p{#1}}%
+\usepackage{graphicx}
+
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes, backgrounds,mindmap, trees}
+\usepackage{color}
+\definecolor{sectcol}{RGB}{0,150,255}
+\definecolor{bgcol}{RGB}{110,110,110}
+\definecolor{softcol}{RGB}{225,225,225}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\thepage}{}
+\renewcommand{\thesection}{}
+
+\newcommand{\tzlarrow}{(0,0) -- (0.2,0) -- (0.3,0.2) -- (0.2,0.4) -- (0,0.4) -- (0.1,0.2) -- cycle;}
+\newcommand{\larrow}[1]
+{\begin{tikzpicture}[scale=0.58]
+\filldraw[fill=#1!100,draw=#1!100!black]  \tzlarrow
+\end{tikzpicture}
+}
+
+\newcommand{\tzrarrow}{ (0,0.2) -- (0.1,0) -- (0.3,0) -- (0.2,0.2) -- (0.3,0.4) -- (0.1,0.4) -- cycle;}
+\newcommand{\rarrow}
+{\begin{tikzpicture}[scale=0.7]
+\filldraw[fill=sectcol!100,draw=sectcol!100!black] \tzrarrow
+\end{tikzpicture}
+}
+
+\newcommand{\cvsection}[1]
+{
+    \begin{center}
+    \large\textcolor{sectcol}{\textbf{#1}}
+    \end{center}
+}
+
+\newcommand{\metasection}[2]
+{
+    \footnotesize{#2} \hspace*{\fill} \footnotesize{#1}\\[1pt]
+}
+
+\newcommand{\cvevent}[6]
+{
+
+    \begin{tabular*}{1\textwidth}{p{13.6cm}  x{3.9cm}}
+    \textbf{#2} - \textcolor{bgcol}{#3} &   \vspace{2.5pt}\textcolor{sectcol}{#1}
+    \end{tabular*}
+
+    \vspace{-8pt}
+    \textcolor{softcol}{\hrule}
+    \vspace{6pt}
+
+    $\cdot$ #4\\[3pt]
+    $\cdot$ #5\\[6pt]
+    $\cdot$ \textit{#6}\\[6pt]
+}
+
+\newcommand{\edevent}[3]
+{
+
+    \begin{tabular*}{1\textwidth}{p{13.6cm}  x{3.9cm}}
+    \textbf{#2} - \textcolor{bgcol}{#3} &   \vspace{2.5pt}\textcolor{sectcol}{#1}
+    \end{tabular*}
+
+    \vspace{-8pt}
+    \textcolor{softcol}{\hrule}
+    \vspace{6pt}
+}
+
+\newcommand{\cveventmeta}[2]
+{
+    \mbox{\mystrut \hspace{87pt}\textit{#1}}\\
+    #2
+}
+
+\newcommand{\mystrut}{\rule[-.3\baselineskip]{0pt}{\baselineskip}}
+
+\newcommand{\lorem}
+{Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus.}
+
+\begin{document}
+    \pagestyle{fancy}
+    \vspace{-8pt}
+    \begin{center}
+        \HUGE \textsc{Ivan Korhner} \textcolor{sectcol}{\rule[-1mm]{1mm}{0.9cm}} \textsc{Resume}\\[2pt]
+        \small Software Development Engineer | Data Engineer\\[2pt]
+    \end{center}
+
+    \vspace{6pt}
+    \metasection{Belgrade, Serbia}{\textbf{Languages:} Java, Python}
+    \metasection{https://www.linkedin.com/in/korhner}{\textbf{Industries:} Gaming, Hosting, Analytics}
+    \metasection{korhner@gmail.com}{\textbf{Skills:} Tech leadership, Architecture, Highly concurrent systems,}
+    \metasection{+381 63 7388994}{Petabyte scale data platforms, Data engineering}
+    \vspace{-2pt}
+    \textcolor{softcol}{\hrule}
+    \vspace{6pt}
+    \normalsize
+    \vspace{-6pt}
+    \cvsection{Summary}
+    I am a seasoned software engineer with over a decade of experience in designing distributed,
+fault-tolerant, and highly concurrent architectures. I specialize in transactional systems with
+hundreds of millions of users and petabyte-scale data platforms. My experience spans startups and large corporations, where I consistently deliver impactful solutions.
+    \cvsection{Experience}
+
+    \cvevent{2023 - present}{Principal Software Engineer}{GoDaddy}
+    {Created the strategy to migrate a legacy hosting platform to a new architecture.}
+    {Mentored the team and established best practices, including CI/CD pipelines, automated testing, and observability, enabling the team to transition from reactive problem-solving to delivering consistent value.}
+    {Java, AWS, Terraform, MySql, Nomad, Docker, Kafka}
+
+    \cvevent{2023 - 2025}{Cofounder/CTO}{Asemic}
+    {Cofounded a startup and built a warehouse native BI product.}
+    {Led a small team of engineers and a UX designer to create https://asemicanalytics.com and succesfully build several iterations of the product.}
+    {Java, PHP, Vue, GCP, Terraform}
+
+    \cvevent{2022 - 2023}{Founding Engineer}{Algebra AI}
+    {Teamed up with several game development and data veterans to build https://gametuner.ai - a product that aims to solve mobile game analytics.}
+    {Set up the architecture and implementation of multitenant data platform that will power the product.}
+    {Python, GCP, Terraform, BigQuery, Airflow, BigTable, Postgres}
+
+    \cvevent{2016 - 2022}{Staff Data Engineer}{Nordeus}
+    {Working in a small team responsible for building and maintaining a self serve analytics platform for our games, that handled over petabyte of data.}
+    {Responsible for technical direction, architecture design, project management.}
+    {Java, Python, GCP, Terraform, BigQuery, Airflow, Postgres, Kafka}
+
+    \cvevent{2014 - 2016}{Software Engineer}{Nordeus}
+    {Worked on a game backend with more than 100 millions of users.}
+    {Challenges included migrating legacy tech to microservices to improve scalability and development speed across multiple teams}
+    {Java, Postgres, Kafka}
+
+    \cvevent{2008 - 2013}{Software Engineer}{Freelance}
+    {I started on outsourcing sites where I soon made long term clients for recurring work.}
+    {Worked on everything, from frontend to backend and gained a lot of valuable experience that enabled me to specialize and practice converting business requirements to code.}
+    {Various languages and technologies}
+
+    \cvsection{Education}
+    \edevent{2008 - 2013}{Graduated as Bachelor}{University of Novi Sad, Faculty of Technical Sciences}
+
+\end{document}
